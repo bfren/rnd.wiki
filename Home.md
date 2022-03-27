@@ -122,25 +122,31 @@ Rnd.StringF
 // pelt|banked|subzero|huff|subscribe
 ```
 
-You'll notice `IfSome()` there - that's because the passphrase utility functions use my [Maybe](https://github.com/bfren/maybe) monad to return values, rather than throwing exceptions.
-
-If you'd prefer to get the value or throw an exception when something goes wrong, do this (there are 7776 words on the EFF long word list, so if we ask for a passphrase longer than that, we'll get an error):
+You'll notice `IfSome()` there - that's because the passphrase utility functions use my [Maybe](https://github.com/bfren/maybe) monad to return values, rather than throwing exceptions. If you'd prefer to get the value or throw an exception when something goes wrong, do this (there are 7776 words on the EFF long word list, so if we ask for a passphrase longer than that, we'll get an error):
 
 ```csharp
 using RndF;
 
-Console.WriteLine(Rnd.StringF
+Rnd.StringF
     .Passphrase(
-        numberOfWords: 8000,
-        separator: '|',
-        upperFirst: false,
+        wordList: new[] { "one", "two", "three", "four", "five" },
+        numberOfWords: 3,
+        separator: '/',
+        upperFirst: true,
         includeNumber: false
     )
-    .Unwrap(
-        r => throw new InvalidOperationException(r.ToString())
-    )
-);
+    .IfSome(
+        Console.WriteLine
+    );
 
+// Three/One/Two
+```
 // InvalidOperationException
 // NumberOfWordsCannotBeMoreThanWordListReason { Maximum = 7776 }
+```
+
+If you so desire you can even use your own word list to generate a passphrase:
+
+```csharp
+
 ```
