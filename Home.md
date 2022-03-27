@@ -84,11 +84,13 @@ Console.WriteLine(Rnd.StringF.Get(
     length: 3,
     chars: c => c with { Lower = true, Upper = true, Numbers = true, Special = true }
 ));
-// throws InvalidOperationException() : "Using requested character groups results in a string longer than the one requested."
+// InvalidOperationException:
+// "Using requested character groups results in a string longer than the one requested."
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 10,
     chars: c => c
 ));
-// throws InvalidOperationException() : "You must include at least one character class."
+// InvalidOperationException:
+// "You must include at least one character class."
 ```
