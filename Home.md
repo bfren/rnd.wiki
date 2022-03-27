@@ -58,7 +58,7 @@ var v0 = Rnd.Lng;
 var v1 = Rnd.NumberF.GetInt64(max: 10000L);
 ```
 
-This gives you greater flexibility over what is returned.
+This gives you greater flexibility over what is returned, for example specifying the minimum or maximum number, or the length of the random string.
 
 ## Strings
 
@@ -101,9 +101,9 @@ Console.WriteLine(Rnd.StringF.Get(
 
 The EFF publishes [lists of words](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) for generating passphrases. Both the short (with unique three-letter prefixes) and long word lists are included here.
 
-`Rnd.Pass` - which calls `Rnd.StringF.Passphrase()` - uses the EFF's short word list to generate a (recommended) 8-word passphrase, where each word is capitalised and one of them contains a random number before or after it. Each word is separated by `Rnd.StringF.DefaultSeparator` ('-').
+`Rnd.Pass` - which calls `Rnd.StringF.Passphrase()` - uses the EFF's short word list to generate a (recommended) 8-word passphrase, where each word is capitalised and one of them contains a random number before or after it. Each word is separated by `Rnd.StringF.DefaultSeparator` ('-'), and no word can be repeated.
 
-The other passphrase functions use the long word list, which is more secure for fewer numbers of words. By default `Rnd.StringF.Passphrase(int numberOfWords)` will both capitalise and add a number, but if you don't want that, or you want a custom separator character, you can do this:
+The other passphrase functions use the long word list, which is more secure for fewer numbers of words. By default `Rnd.StringF.Passphrase(int numberOfWords)` will both capitalise each word and add a number, but if you don't want that, or you want a custom separator character, you can do this:
 
 ```csharp
 using RndF;
@@ -124,7 +124,7 @@ Rnd.StringF
 
 You'll notice `IfSome()` there - that's because the passphrase utility functions use my [Maybe](https://github.com/bfren/maybe) monad to return values, rather than throwing exceptions.
 
-If you'd prefer to get the value or throw an exception when something goes wrong, do this:
+If you'd prefer to get the value or throw an exception when something goes wrong, do this (there are 7776 words on the EFF long word list, so if we ask for a passphrase longer than that, we'll get an error):
 
 ```csharp
 using RndF;
