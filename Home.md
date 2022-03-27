@@ -6,6 +6,7 @@ Usage of Rnd is mainly through the base class `Rnd`, e.g.:
 
 ```csharp
 using RndF;
+
 Console.WriteLine("bool: " + Rnd.Flip); // 'flip a coin' - random true/false
 Console.WriteLine("Guid: " + Rnd.Guid); // cryptographically-secure random Guid (better than Guid.NewGuid())
 Console.WriteLine("string: " + Rnd.Pass); // 8-word passphrase, using EFF's short word list, with capital letters and a number
@@ -42,3 +43,52 @@ ulong: 1500
 ## Random Bytes
 
 The heart of the generator functions is `Rnd.ByteF.Get(int length)`. This uses `RandomNumberGenerator` to fill a byte array with random bytes (see [here](https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.randomnumbergenerator.fill?view=net-6.0)).
+
+## Utility Functions
+
+Each kind of generators is grouped together in static classes, e.g. `NumberF`:
+
+```csharp
+using RndF;
+
+// short version
+var v0 = Rnd.Lng;
+// long version - called by short version
+var v1 = Rnd.NumberF.GetInt64(max: 10000L);
+```
+
+This gives you greater flexibility over what is returned.
+
+## String Functions
+
+Utility functions for random strings are contained within `Rnd.StringF`. By default, `Rnd.StringF.Get(int length)` will return a mix of lowercase and uppercase numbers. However, say you want a 25-character string with lowercase letters and special characters only, you could do this:
+
+```csharp
+using RndF;
+
+Console.WriteLine(Rnd.StringF.Get(
+    length: 25,
+    chars: c => c with { Lower = true, Special = true }
+));
+/** Output:
+~cy^k@i~@`n:q^+zfngp¬`;*l
+*/
+```
+
+If you do something that doesn't make sense, like try to generate a string without character classes, or ask for a string that's shorter than the number of classes you've requested, you'll get an error:
+
+```csharp
+using RndF;
+
+Console.WriteLine(Rnd.StringF.Get(
+    length: 3,
+    chars: c => c with { Lower = true, Upper = true, Numbers = true, Special = true }
+));
+// throws InvalidOperationException() : "Using requested character groups results in a string longer than the one requested."
+
+Console.WriteLine(Rnd.StringF.Get(
+    length: 10,
+    chars: c => c
+));
+// throws InvalidOperationException() : "You must include at least one character class."
+```
