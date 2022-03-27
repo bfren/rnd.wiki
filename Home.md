@@ -1,6 +1,8 @@
 ## Rnd: Random value generators
 
-Primary usage of Rnd is through the base class `Rnd`, e.g.:
+Although primarily of use in unit tests, the random string generators in particular have a much wider use, for example generating secure passphrases or encryption key.
+
+Usage of Rnd is mainly through the base class `Rnd`, e.g.:
 
 ```csharp
 using RndF;
@@ -11,12 +13,15 @@ Console.WriteLine("string: " + Rnd.Str); // 6-letter string of lower- and upper-
 Console.WriteLine("DateOnly: " + Rnd.Date); // between the years 1 and 9999
 Console.WriteLine("DateTime: " + Rnd.DateTime); // between 00:00 and 23:59, and the years 1 and 9999
 Console.WriteLine("TimeOnly: " + Rnd.Time); // between 00:00 and 23:59
-Console.WriteLine("double: " + Rnd.Dbl); // between 0 and 10,000
-Console.WriteLine("float: " + Rnd.Flt); // between 0 and 10,000
-Console.WriteLine("int: " + Rnd.Int); // between 0 and 10,000
-Console.WriteLine("long: " + Rnd.Lng); // between 0 and 10,000
-Console.WriteLine("uint: " + Rnd.UInt); // between 0 and 10,000
-Console.WriteLine("ulong: " + Rnd.ULng); // between 0 and 10,000
+
+// numbers are between 0 and 10,000 inclusive
+Console.WriteLine("double: " + Rnd.Dbl);
+Console.WriteLine("float: " + Rnd.Flt);
+Console.WriteLine("int: " + Rnd.Int);
+Console.WriteLine("long: " + Rnd.Lng);
+Console.WriteLine("uint: " + Rnd.UInt);
+Console.WriteLine("ulong: " + Rnd.ULng);
+
 /**
 bool: False
 Guid: aca15809-ef7f-0b75-a2c9-e9fd0a252362
