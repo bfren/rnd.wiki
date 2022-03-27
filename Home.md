@@ -7,13 +7,26 @@ Usage of Rnd is mainly through the base class `Rnd`, e.g.:
 ```csharp
 using RndF;
 
-Console.WriteLine("bool: " + Rnd.Flip); // 'flip a coin' - random true/false
-Console.WriteLine("Guid: " + Rnd.Guid); // cryptographically-secure random Guid (better than Guid.NewGuid())
-Console.WriteLine("string: " + Rnd.Pass); // 8-word passphrase, using EFF's short word list, with capital letters and a number
-Console.WriteLine("string: " + Rnd.Str); // 6-letter string of lower- and upper-case letters
-Console.WriteLine("DateOnly: " + Rnd.Date); // between the years 1 and 9999
-Console.WriteLine("DateTime: " + Rnd.DateTime); // between 00:00 and 23:59, and the years 1 and 9999
-Console.WriteLine("TimeOnly: " + Rnd.Time); // between 00:00 and 23:59
+// 'flip a coin' - random true/false
+Console.WriteLine("bool: " + Rnd.Flip);
+
+// cryptographically-secure random Guid (better than Guid.NewGuid())
+Console.WriteLine("Guid: " + Rnd.Guid);
+
+// 8-word passphrase, using EFF's short word list, with capital letters and a number
+Console.WriteLine("string: " + Rnd.Pass);
+
+// 6-letter string of lower- and upper-case letters
+Console.WriteLine("string: " + Rnd.Str);
+
+// between the years 1 and 9999
+Console.WriteLine("DateOnly: " + Rnd.Date);
+
+// between 00:00 and 23:59, and the years 1 and 9999
+Console.WriteLine("DateTime: " + Rnd.DateTime);
+
+// between 00:00 and 23:59
+Console.WriteLine("TimeOnly: " + Rnd.Time);
 
 // numbers are between 0 and 10,000 inclusive
 Console.WriteLine("double: " + Rnd.Dbl);
