@@ -95,7 +95,7 @@ using RndF;
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 3,
-    chars: c => c with { Lower = true, Upper = true, Numbers = true, Special = true }
+    chars: c => c.All
 ));
 
 // InvalidOperationException:
