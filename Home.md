@@ -82,7 +82,7 @@ using RndF;
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 25,
-    chars: c => c with { Lower = true, Special = true }
+    chars: Chars.Lower | Chars.Special
 ));
 
 // ~cy^k@i~@`n:q^+zfngp¬`;*l
@@ -95,24 +95,24 @@ using RndF;
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 3,
-    chars: c => c.All
+    chars: Chars.All
 ));
 
-// InvalidOperationException:
+// InvalidCharsException:
 // "Using requested character groups results in a string longer than the one requested."
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 10,
-    chars: c => c
+    chars: Chars.None
 ));
 
-// InvalidOperationException:
+// InvalidCharsException:
 // "You must include at least one character class."
 ```
 
 ## Passphrases
 
-The EFF publishes [lists of words](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) for generating passphrases. Both the short (with unique three-letter prefixes) and long word lists are included here.
+The EFF publishes [lists of words](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) for generating passphrases. Both the short (with unique three-letter prefixes) and long word lists are included here (modified with British spellings).
 
 `Rnd.Pass` - which calls `Rnd.StringF.Passphrase()` - uses the EFF's short word list to generate a (recommended) 8-word passphrase, where each word is capitalised and one of them contains a random number before or after it. Each word is separated by `Rnd.StringF.DefaultSeparator` ('-'), and no word can be repeated.
 
@@ -121,45 +121,30 @@ The other passphrase functions use the long word list, which is more secure for 
 ```csharp
 using RndF;
 
-Rnd.StringF
-    .Passphrase(
-        numberOfWords: 5,
-        separator: '|',
-        upperFirst: false,
-        includeNumber: false
-    )
-    .IfSome(
-        Console.WriteLine
-    );
+var pass = Rnd.StringF.Passphrase(
+    numberOfWords: 5,
+    separator: '|',
+    upperFirst: false,
+    includeNumber: false
+);
+Console.WriteLine(pass);
 
-// pelt|banked|subzero|huff|subscribe
-```
-
-You'll notice `IfSome()` there - that's because the passphrase utility functions use my [Maybe](https://github.com/bfren/maybe) monad to return values, rather than throwing exceptions. If you'd prefer to get the value or throw an exception when something goes wrong, do this (there are 7776 words on the EFF long word list, so if we ask for a passphrase longer than that, we'll get an error):
-
-```csharp
-using RndF;
-
-Rnd.StringF
-    .Passphrase(
-        wordList: new[] { "one", "two", "three", "four", "five" },
-        numberOfWords: 3,
-        separator: '/',
-        upperFirst: true,
-        includeNumber: false
-    )
-    .IfSome(
-        Console.WriteLine
-    );
-
-// Three/One/Two
-```
-// InvalidOperationException
-// NumberOfWordsCannotBeMoreThanWordListReason { Maximum = 7776 }
+// (e.g.) pelt|banked|subzero|huff|subscribe
 ```
 
 If you so desire you can even use your own word list to generate a passphrase:
 
 ```csharp
+using RndF;
 
+var pass = Rnd.StringF.Passphrase(
+    wordList: new[] { "one", "two", "three", "four", "five" },
+    numberOfWords: 3,
+    separator: '/',
+    upperFirst: true,
+    includeNumber: false
+);
+Console.WriteLine(pass);
+
+// (e.g.) Three/One/Two
 ```
