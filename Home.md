@@ -79,11 +79,10 @@ Utility functions for random strings are contained within `Rnd.StringF`. By defa
 
 ```csharp
 using RndF;
-using C = RndF.Rnd.StringF.Chars;
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 3,
-    classes: C.Lower | C.Special
+    classes: Chars.Lower | Chars.Special
 ));
 
 // ~cy^k@i~@`n:q^+zfngp¬`;*l
@@ -93,11 +92,10 @@ If you do something that doesn't make sense, like try to generate a string witho
 
 ```csharp
 using RndF;
-using C = RndF.Rnd.StringF.Chars;
 
 Console.WriteLine(Rnd.StringF.Get(
     length: 3,
-    classes: C.All
+    classes: Chars.All
 ));
 
 // InvalidCharsException:
@@ -105,7 +103,7 @@ Console.WriteLine(Rnd.StringF.Get(
 
 Console.WriteLine(Get(
     length: 10,
-    classes: C.None
+    classes: Chars.None
 ));
 
 // InvalidCharsException:
