@@ -10,10 +10,10 @@ using RndF;
 // 'flip a coin' - random true/false
 Console.WriteLine("bool: " + Rnd.Flip);
 
-// cryptographically-secure random Guid (better than Guid.NewGuid())
+// random version 4 Guid, from Guid.NewGuid()
 Console.WriteLine("Guid: " + Rnd.Guid);
 
-// 8-word passphrase, using EFF's short word list, with capital letters and a number
+// 8-word passphrase, using EFF's short word list, with capital letters and two numbers
 Console.WriteLine("string: " + Rnd.Pass);
 
 // 6-letter string of lower- and upper-case letters
@@ -28,28 +28,28 @@ Console.WriteLine("DateTime: " + Rnd.DateTime);
 // between 00:00 and 23:59
 Console.WriteLine("TimeOnly: " + Rnd.Time);
 
-// numbers are between 0 and 10,000 inclusive
-Console.WriteLine("double: " + Rnd.Dbl);
+// numbers are between 10,000 and 19,999 inclusive
+Console.WriteLine("double: " + Rnd.Double);
 Console.WriteLine("float: " + Rnd.Flt);
 Console.WriteLine("int: " + Rnd.Int);
 Console.WriteLine("long: " + Rnd.Lng);
-Console.WriteLine("uint: " + Rnd.UInt);
-Console.WriteLine("ulong: " + Rnd.ULng);
+Console.WriteLine("uint: " + Rnd.UInt32);
+Console.WriteLine("ulong: " + Rnd.UInt64);
 
 /**
 bool: False
-Guid: aca15809-ef7f-0b75-a2c9-e9fd0a252362
-string: Mammal3-Jaywalker-Couch-Fox-Automobile-Outhouse-Wipeout-Oiliness
-string: dlAsdG
-DateOnly: 14/06/9837
-DateTime: 05/05/0558 21:52:19
-TimeOnly: 02:54
-double: 425.6777661938279
-float: 1349.789
-int: 1483
-long: 2699
-uint: 6767
-ulong: 1500
+Guid: 6b5ee2eb-0571-4a91-9ce0-f5387b082af4
+string: Molecule3-Samurai-Abrasion-Cathedral-Object-Hatchling-Focus-4Umpire
+string: irfCaP
+DateOnly: 15/12/2351
+DateTime: 03/12/5293 01:46:18
+TimeOnly: 10:04
+double: 14860.909381709193
+float: 19395.127
+int: 12075
+long: 10693
+uint: 15021
+ulong: 13358
 */
 ```
 
@@ -114,7 +114,7 @@ Console.WriteLine(Get(
 
 The EFF publishes [lists of words](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases) for generating passphrases. Both the short (with unique three-letter prefixes) and long word lists are included here (modified with British spellings).
 
-`Rnd.Pass` - which calls `Rnd.StringF.Passphrase()` - uses the EFF's short word list to generate a (recommended) 8-word passphrase, where each word is capitalised and one of them contains a random number before or after it. Each word is separated by `Rnd.StringF.DefaultSeparator` ('-'), and no word can be repeated.
+`Rnd.Pass` - which calls `Rnd.StringF.Passphrase()` - uses the EFF's short word list to generate a (recommended) 8-word passphrase, where each word is capitalised and two of them have a random digit added before or after them. Each word is separated by `Rnd.StringF.DefaultSeparator` ('-'), and no word can be repeated.
 
 The other passphrase functions use the long word list, which is more secure for fewer numbers of words. By default `Rnd.StringF.Passphrase(int numberOfWords)` will both capitalise each word and add a number, but if you don't want that, or you want a custom separator character, you can do this:
 
